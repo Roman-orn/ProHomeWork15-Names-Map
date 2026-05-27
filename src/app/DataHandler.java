@@ -1,8 +1,5 @@
 package app;
 
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicInteger;
-
 public class DataHandler {
 
     private final DataRepository dataRepository;
@@ -11,27 +8,15 @@ public class DataHandler {
         this.dataRepository = dataRepository;
     }
 
+    //В методі getAllUsers видалити атомік інтежер і використати або цикл for each, або блочну лямбду з counter в середині
+    //Відповідь: якщо getData() повертає список користувачів, то не бачу сенсу робити зазначені зміни
     public String getAllUsers() {
-        Map<Long, User> usersMap = dataRepository.getData();
-        if (usersMap == null || usersMap.isEmpty()) {
-            throw new IllegalStateException("No data!");
-        }
-
-        StringBuilder sb = new StringBuilder();
-        AtomicInteger count = new AtomicInteger(1);
-        usersMap.forEach((key, user) ->
-                sb.append(String.format("%d) %s (id: %d)%n",
-                        count.getAndIncrement(), user.getName(), user.getId())));
-
-        return "ALL NAMES:\n" + sb;
+        return dataRepository.getData();
     }
 
-    public String getUserByKey(Long id) {
+    //В хендлері переназвати метод getUserByKey на getUserById.
+    public String getUserById(Long id) {
         User user = dataRepository.getUserById(id);
-        if (user == null) {
-            throw new UserNotFoundException(String.format("User with id %d: Not found!", id));
-        }
-
         return String.format("User with id %d: %s", id, user.getName());
     }
 }

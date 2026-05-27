@@ -1,5 +1,7 @@
 package app;
 
+import java.util.List;
+
 public class DataHandler {
 
     private final DataRepository dataRepository;
@@ -8,13 +10,21 @@ public class DataHandler {
         this.dataRepository = dataRepository;
     }
 
-    //В методі getAllUsers видалити атомік інтежер і використати або цикл for each, або блочну лямбду з counter в середині
-    //Відповідь: якщо getData() повертає список користувачів, то не бачу сенсу робити зазначені зміни
     public String getAllUsers() {
-        return dataRepository.getData();
+        List<User> users = dataRepository.getData();
+        if (users.isEmpty()) {
+            throw new IllegalStateException("No data!");
+        }
+
+        int count = 1;
+        StringBuilder sb = new StringBuilder();
+        for (User user : users) {
+            sb.append(String.format("%d) %s (id: %d)%n", count++, user.getName(), user.getId()));
+        }
+
+        return "ALL NAMES:\n" + sb;
     }
 
-    //В хендлері переназвати метод getUserByKey на getUserById.
     public String getUserById(Long id) {
         User user = dataRepository.getUserById(id);
         return String.format("User with id %d: %s", id, user.getName());
